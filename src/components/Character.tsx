@@ -10,33 +10,34 @@ interface CharacterProps {
 export const Character: React.FC<CharacterProps> = ({ name, reaction = 'idle', punishmentType }) => {
   const isNishu = name === 'Nishu';
   const seed = isNishu ? 'Nishu' : 'PayPay';
-  const imgUrl = `https://api.dicebear.com/7.x/big-ears-neutral/svg?seed=${seed}&backgroundColor=transparent`;
+  const imgUrl = `https://api.dicebear.com/7.x/big-ears/svg?seed=${seed}&backgroundColor=transparent`;
 
   return (
     <div className="relative flex flex-col items-center justify-center p-4">
       <motion.div
         animate={
           reaction === 'happy'
-            ? { y: [0, -30, 0], scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }
+            ? { y: [0, -30, 0], scale: [1, 1.25, 1], rotate: [0, 10, -10, 0] }
             : reaction === 'sad'
             ? { x: [-5, 5, -5, 5, 0], scale: 0.9 }
             : reaction === 'punished'
-            ? { scale: [1, 0.8, 1.1, 1], rotate: [0, 15, -15, 0], y: [0, 20, -10, 0] }
-            : { y: [0, -8, 0], rotate: [0, 1, -1, 0] }
+            ? { scale: [1, 0.7, 1.2, 1], rotate: [0, 20, -20, 0], y: [0, 30, -15, 0] }
+            : { y: [0, -12, 0], rotate: [0, 2, -2, 0] }
         }
         transition={
           reaction === 'happy'
             ? { repeat: Infinity, duration: 0.4 }
             : reaction === 'idle'
-            ? { repeat: Infinity, duration: 2, ease: "easeInOut" }
-            : { duration: 0.5 }
+            ? { repeat: Infinity, duration: 2.5, ease: "easeInOut" }
+            : { duration: 0.6 }
         }
-        className="w-40 h-40 md:w-56 md:h-56 relative"
+        className="w-48 h-48 md:w-64 md:h-64 relative"
       >
+        <div className={`absolute inset-0 rounded-full blur-[80px] opacity-30 animate-pulse ${isNishu ? 'bg-yellow-400' : 'bg-fuchsia-600'}`} />
         <img
           src={imgUrl}
           alt={name}
-          className="w-full h-full object-contain drop-shadow-[0_15px_15px_rgba(0,0,0,0.2)]"
+          className="w-full h-full object-contain drop-shadow-[0_25px_40px_rgba(0,0,0,0.6)] relative z-10"
           referrerPolicy="no-referrer"
         />
         
@@ -45,11 +46,11 @@ export const Character: React.FC<CharacterProps> = ({ name, reaction = 'idle', p
           {reaction === 'happy' && (
             <motion.div
               initial={{ scale: 0, opacity: 0, y: 0 }}
-              animate={{ scale: 1.5, opacity: 1, y: -40 }}
+              animate={{ scale: 1.8, opacity: 1, y: -60 }}
               exit={{ scale: 0, opacity: 0 }}
-              className="absolute -top-4 -right-4 text-5xl"
+              className="absolute -top-4 -right-4 text-7xl drop-shadow-[0_0_30px_rgba(234,179,8,1)]"
             >
-              🎉
+               💎
             </motion.div>
           )}
           {reaction === 'sad' && (

@@ -71,17 +71,17 @@ export const speak = (text: string, type?: 'correct' | 'wrong') => {
     const utter = new SpeechSynthesisUtterance();
     
     const correctPhrases = [
-      "Wah Nishu, mast jawab! Bete mauj kardi!",
-      "Maa ka laadla pass ho gaya! Ghop Ghop Ghop!",
-      "Meaooo! Billi khush ho gayi!",
-      "Ghop Ghop Ghop! Superb Nishu!"
+      "Wah Nishu! Kya baat hai! Bilkul sahi jawaab! Bete bete mauj kardi!",
+      "Legendary! Maa ka laadla pass ho gaya! Ghop Ghop Ghop!",
+      "Mazza aa gaya! Bilkul luxurious answer tha ye! Meaooo!",
+      "Ghop Ghop! Nishu rocks, Pay Pay shocks! Ultra Premium performance!"
     ];
     
     const wrongPhrases = [
-      "Pay Pay ke lag gaye! Meaooo!",
-      "Ghop Ghop Ghop! Ye kya kar diya?",
-      "Maa ka laadla bigad gaya! Saza bhugto!",
-      "Ghop Ghop Ghop! Potty giraao!"
+      "Aey bhai! Kya kar diya ye? Bilkul sasta jawaab! Pay Pay haar gayi!",
+      "Ghop Ghop Ghop! Bilkul galat jawaab! System hang kar diya galat bolke!",
+      "Maa ka laadla toh bigad gaya! Saza bhugto ab! Potty incoming!",
+      "Oh ho! Ye toh luxury haar hai! Ghop Ghop Ghop! Meaooo!"
     ];
 
     if (type === 'correct') {
@@ -92,15 +92,17 @@ export const speak = (text: string, type?: 'correct' | 'wrong') => {
       utter.text = text;
     }
 
-    utter.pitch = 1.6;
-    utter.rate = 1.2;
+    utter.pitch = 1.3;
+    utter.rate = 1.0;
     utter.volume = 1;
     utter.lang = 'hi-IN';
 
     const setVoice = () => {
       const voices = window.speechSynthesis.getVoices();
-      const hindiVoice = voices.find(v => v.lang.includes('hi-IN')) || voices.find(v => v.lang.includes('hi'));
-      if (hindiVoice) utter.voice = hindiVoice;
+      const femaleHindi = voices.find(v => v.lang.includes('hi-IN') && (v.name.includes('Female') || v.name.includes('Google')))
+                       || voices.find(v => v.lang.includes('hi-IN'))
+                       || voices.find(v => v.lang.includes('hi'));
+      if (femaleHindi) utter.voice = femaleHindi;
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utter);
     };

@@ -7,12 +7,12 @@ import { Game } from './components/Game';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-pink-100 flex items-center justify-center font-sans selection:bg-yellow-300 selection:text-black">
+    <div className="min-h-screen bg-[#0a0a0c] flex items-center justify-center font-sans selection:bg-yellow-500 selection:text-black overflow-hidden relative">
       {/* Background Decorative Elements */}
-      <div className="fixed inset-0 pointer-events-none opacity-10">
-        <div className="absolute top-10 left-10 w-32 h-32 bg-yellow-400 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-20 right-20 w-48 h-48 bg-pink-400 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-blue-400 rounded-full blur-3xl animate-pulse delay-500" />
+      <div className="fixed inset-0 pointer-events-none opacity-20">
+        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-blue-900 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-fuchsia-900 rounded-full blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
       </div>
 
       <main className="relative z-10 w-full">
